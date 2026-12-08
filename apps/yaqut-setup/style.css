@@ -1,0 +1,17 @@
+window { background: #0B0A0C; color: #F2EDE4; font-family: "IBM Plex Sans Arabic", "Noto Sans Arabic UI", sans-serif; }
+.wallpaper-fallback { background: linear-gradient(160deg, #140E11, #0B0A0C); }
+.scrim { background: linear-gradient(180deg, rgba(8,7,9,.72), rgba(8,7,9,.55) 45%, rgba(8,7,9,.78)); }
+.content { margin: 24px; }
+.card { background: rgba(18,15,19,.90); border: 1px solid rgba(212,175,55,.30); border-radius: 22px; padding: 30px 34px; box-shadow: 0 24px 70px rgba(0,0,0,.6); }
+.title { font-family: "Cairo", "IBM Plex Sans Arabic", sans-serif; font-size: 30px; font-weight: 800; color: #F2DE9B; }
+.subtitle { font-size: 13px; color: #B9B3A8; margin-bottom: 6px; }
+.body, .status { font-size: 13px; color: #D8D2C8; }
+.status { min-height: 20px; color: #E8CE7A; margin-top: 4px; }
+.list-frame { border-radius: 12px; border: 1px solid rgba(255,255,255,.10); background: rgba(255,255,255,.04); }
+.wifi-list row { border-bottom: 1px solid rgba(255,255,255,.06); }
+.wifi-list row:selected { background: rgba(155,17,30,.35); }
+.dim { color: #A79F94; font-size: 12px; }
+.field, entry { min-height: 44px; border-radius: 10px; }
+button.primary { min-height: 44px; border-radius: 12px; padding: 0 20px; background: linear-gradient(135deg,#A3141F,#7C0D17); color: #FFF6E6; font-weight: 700; border: 1px solid rgba(212,175,55,.55); }
+button.primary:hover { background: linear-gradient(135deg,#B81826,#8C0F1A); }
+button.secondary { min-height: 44px; border-radius: 12px; padding: 0 18px; background: rgba(255,255,255,.06); color: #F2EDE4; border: 1px solid rgba(255,255,255,.14); }

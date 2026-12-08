@@ -1,0 +1,179 @@
+/* ============================================================
+   Yaqut OS — Welcome screen
+   Ruby #9B111E · Gold #D4AF37 · Charcoal #0B0A0C
+   ============================================================ */
+
+@define-color accent_bg_color #9B111E;
+@define-color accent_fg_color #FFF6E6;
+@define-color accent_color #E8CE7A;
+
+@define-color window_bg_color #0B0A0C;
+@define-color window_fg_color #F2EDE4;
+@define-color view_bg_color #131013;
+@define-color view_fg_color #F2EDE4;
+
+.yaqut-window {
+  font-family: "IBM Plex Sans Arabic", "Noto Sans Arabic UI", sans-serif;
+  background-image: radial-gradient(circle at 82% 12%, rgba(155, 17, 30, 0.22), transparent 55%),
+                    radial-gradient(circle at 12% 92%, rgba(212, 175, 55, 0.10), transparent 55%),
+                    linear-gradient(180deg, #0B0A0C 0%, #12100F 60%, #0E0B0D 100%);
+}
+
+/* ------- الوضع الفاتح ------- */
+.yaqut-window.light {
+  background-image: radial-gradient(circle at 82% 12%, rgba(155, 17, 30, 0.10), transparent 55%),
+                    radial-gradient(circle at 12% 92%, rgba(212, 175, 55, 0.16), transparent 55%),
+                    linear-gradient(180deg, #FCF9F2 0%, #F5EFE4 60%, #EFE6D7 100%);
+}
+
+.yaqut-window.light .hero-title { color: #7E0F1A; }
+.yaqut-window.light .hero-sub   { color: #6B5E4E; }
+.yaqut-window.light .hero-body  { color: #8A7A66; }
+.yaqut-window.light .skip-btn   { color: #8A7A66; }
+
+.yaqut-window.light .pill {
+  background-color: rgba(155, 17, 30, 0.10);
+  border-color: rgba(169, 130, 42, 0.45);
+  color: #7E0F1A;
+}
+
+.yaqut-window.light .summary-card {
+  background-color: rgba(255, 255, 255, 0.70);
+  border-color: rgba(169, 130, 42, 0.35);
+}
+
+.yaqut-window.light .summary-val { color: #3A322A; }
+.yaqut-window.light .page-dot    { background-color: rgba(120, 105, 85, 0.30); }
+
+/* ------- اللون المميّز الذهبي ------- */
+.yaqut-window.accent-gold .suggested-action {
+  background-image: none;
+  background-color: #CBA43A;
+  color: #201509;
+}
+
+.yaqut-window.accent-gold .suggested-action:hover {
+  background-color: #DCB546;
+}
+
+.hero-logo {
+  margin-bottom: 4px;
+}
+
+.hero-title {
+  font-family: "Cairo", "IBM Plex Sans Arabic", sans-serif;
+  font-size: 34px;
+  font-weight: 800;
+  color: #F2DE9B;
+  letter-spacing: 0.5px;
+}
+
+.hero-sub {
+  font-size: 15px;
+  color: #B9B3A8;
+}
+
+.hero-body {
+  font-size: 13.5px;
+  color: #8C857B;
+  line-height: 1.65;
+}
+
+.pill {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #F2DE9B;
+  background-color: rgba(155, 17, 30, 0.35);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+
+.nav-bar {
+  background-color: transparent;
+}
+
+.next-btn {
+  min-width: 108px;
+  font-weight: 700;
+}
+
+.skip-btn {
+  color: #8C857B;
+}
+
+.page-dot {
+  border-radius: 999px;
+  background-color: rgba(185, 179, 168, 0.28);
+  transition: all 180ms ease;
+}
+
+.page-dot.active {
+  background-color: #D4AF37;
+  min-width: 22px;
+}
+
+.lang-check {
+  color: #D4AF37;
+  -gtk-icon-size: 18px;
+}
+
+.summary-card {
+  background-color: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(212, 175, 55, 0.16);
+  border-radius: 14px;
+  padding: 14px 18px;
+  min-width: 420px;
+}
+
+.summary-key {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #D4AF37;
+  min-width: 96px;
+}
+
+.summary-val {
+  font-size: 12.5px;
+  color: #E9E3D8;
+}
+
+.start-button {
+  font-weight: 700;
+  padding: 8px 22px;
+}
+
+.swatch {
+  min-width: 34px;
+  min-height: 34px;
+  border-radius: 999px;
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+}
+
+.swatch:checked {
+  border: 2px solid #F2DE9B;
+  box-shadow: 0 0 0 2px rgba(242, 222, 155, 0.25);
+}
+
+.swatch-ruby {
+  background-image: linear-gradient(145deg, #C4303F, #9B111E 55%, #5A0A12);
+}
+
+.swatch-gold {
+  background-image: linear-gradient(145deg, #F2DE9B, #D4AF37 55%, #A9822A);
+}
+
+.suggested-action {
+  border-radius: 10px;
+}
+
+window.yaqut-window headerbar {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+window.yaqut-window .navigation-sidebar,
+window.yaqut-window preferencespage {
+  background-color: transparent;
+}

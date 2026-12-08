@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=YAQUT OS Setup
+Exec=yaqut-setup
+Icon=yaqut
+Terminal=false
+Categories=System;Settings;

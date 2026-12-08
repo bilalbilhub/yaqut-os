@@ -1,0 +1,18 @@
+# Yaqut OS — شاشة تسجيل الدخول (GDM)
+# يُثبَّت في: /etc/dconf/db/gdm.d/01-yaqut-gdm
+# ثم: dconf update
+#
+# ملاحظة: مفاتيح org/gnome/desktop/background تُقرأ من قاعدة gdm
+# الخاصة بشاشة الدخول، ولا تمسّ خلفية المستخدم بعد الدخول.
+
+[org/gnome/desktop/background]
+picture-uri='file:///usr/share/backgrounds/yaqut/gdm-background.png'
+picture-uri-dark='file:///usr/share/backgrounds/yaqut/gdm-background.png'
+picture-options='zoom'
+primary-color='#0B0A0C'
+
+[org/gnome/desktop/interface]
+color-scheme='prefer-dark'
+
+[org/gnome/login-screen]
+logo='/usr/share/yaqut/gdm/logo.png'

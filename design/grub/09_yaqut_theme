@@ -1,0 +1,12 @@
+#!/bin/sh
+# Yaqut OS — add the Yaqut GRUB theme to the generated grub.cfg.
+# Installed as: /etc/grub.d/09_yaqut_theme   (chmod 755)
+set -e
+
+if [ -f /boot/grub/themes/yaqut/theme.txt ]; then
+    echo "if loadfont \$prefix/themes/yaqut/fonts/noto-sans-22.pf2 ; then"
+    echo "  loadfont \$prefix/themes/yaqut/fonts/noto-sans-16.pf2"
+    echo "  set theme=\$prefix/themes/yaqut/theme.txt"
+    echo "  export theme"
+    echo "fi"
+fi

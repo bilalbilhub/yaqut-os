@@ -1,0 +1,28 @@
+# Build outputs (large / generated)
+/build/
+/dist/
+/.cache/
+
+# QEMU / test runtime
+*.qcow2
+*.img
+*.iso
+*.log
+
+# Python
+__pycache__/
+*.pyc
+
+# OS/editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Local secrets (never commit)
+/secrets/
+/.env
+*.key
+*.pem
+id_ed25519
+id_rsa

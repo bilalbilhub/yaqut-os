@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome to Yaqut
+Name[ar]=Welcome to YAQUT OS
+Comment=Set up language, keyboard, apps and appearance
+Comment[ar]=اضبط اللغة ولوحة المفاتيح والتطبيقات والمظهر
+Exec=yaqut-welcome
+Icon=yaqut
+Terminal=false
+Categories=System;Settings;
+Keywords=welcome;setup;yaqut;first-run;
+Keywords[ar]=welcome;setup;yaqut;first-run;
+StartupNotify=true

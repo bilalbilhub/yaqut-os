@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Yaqut OS — الشعار، المفهوم الأول (جوهرة هندسية)</title>
+
+  <defs>
+    <!-- الوجه الذهبي: مصدر الضوء -->
+    <linearGradient id="gGold" x1="256" y1="48" x2="436" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F2DE9B"/>
+      <stop offset="0.45" stop-color="#D4AF37"/>
+      <stop offset="1" stop-color="#A9822A"/>
+    </linearGradient>
+
+    <!-- ruby facets -->
+    <linearGradient id="gLight" x1="436" y1="152" x2="436" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C4303F"/>
+      <stop offset="1" stop-color="#A2141F"/>
+    </linearGradient>
+    <linearGradient id="gMid" x1="256" y1="256" x2="256" y2="464" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#A2141F"/>
+      <stop offset="1" stop-color="#7E0F1A"/>
+    </linearGradient>
+    <linearGradient id="gDark" x1="76" y1="152" x2="256" y2="464" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7E0F1A"/>
+      <stop offset="1" stop-color="#4E0810"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ستة أوجه: قمة سداسية مشطوفة -->
+  <g stroke-linejoin="round">
+    <path d="M256 256 L256 48 L436 152 Z"   fill="url(#gGold)"/>
+    <path d="M256 256 L436 152 L436 360 Z" fill="url(#gLight)"/>
+    <path d="M256 256 L436 360 L256 464 Z" fill="url(#gMid)"/>
+    <path d="M256 256 L256 464 L76 360 Z"  fill="url(#gDark)"/>
+    <path d="M256 256 L76 360 L76 152 Z"   fill="url(#gDark)"/>
+    <path d="M256 256 L76 152 L256 48 Z"   fill="url(#gMid)"/>
+  </g>
+
+  <!-- حدّ ذهبي داخلي: يعطي إحساس القطع المصقول -->
+  <path d="M256 86 L403 171 L403 341 L256 426 L109 341 L109 171 Z"
+        fill="none" stroke="#E8CE7A" stroke-width="6" stroke-opacity="0.85"
+        stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,23 @@
+name: build-packages
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y dpkg-dev python3 rsync
+      - name: Build deb packages
+        run: bash scripts/build-debs.sh
+      - name: Upload packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: yaqut-packages
+          path: dist/packages/*.deb

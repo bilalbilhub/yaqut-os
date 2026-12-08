@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Yaqut
+Description=Yaqut OS — gem boot theme
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/yaqut
+ScriptFile=/usr/share/plymouth/themes/yaqut/yaqut.script

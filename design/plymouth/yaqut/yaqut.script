@@ -1,0 +1,232 @@
+# ============================================================
+#  Yaqut OS — Plymouth boot theme
+#  Boot     : gem + YAQUT OS + thin gold progress line
+#  Shutdown : gem + wordmark only
+#  All Arabic text is pre-rendered to PNG (no initramfs font
+#  dependency for the branding); only dynamic messages use
+#  Image.Text with a bundled Noto Sans Arabic font.
+# ============================================================
+
+theme_dir = "/usr/share/plymouth/themes/yaqut/";
+
+mode = Plymouth.GetMode();
+
+cur_w = 0;
+cur_h = 0;
+lay   = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+frame = 0;
+boot_progress = 0.0;
+last_pw = -1.0;
+
+# ---------------- assets ----------------
+bg_img      = Image("background.png");
+halo_img    = Image("halo.png");
+logo_img    = Image("logo.png");
+sparkle_img = Image("sparkle.png");
+wordmark_img = Image("wordmark.png");
+track_img   = Image("progress-track.png");
+fill_img    = Image("progress-fill.png");
+
+# ---------------- sprites ----------------
+bg_sp      = Sprite();  bg_sp.SetZ(0);
+halo_sp    = Sprite();  halo_sp.SetZ(1);
+logo_sp    = Sprite();  logo_sp.SetZ(2);
+sparkle_sp = Sprite();  sparkle_sp.SetZ(3);
+wordmark_sp = Sprite(); wordmark_sp.SetZ(2);
+track_sp   = Sprite();  track_sp.SetZ(2);
+fill_sp    = Sprite();  fill_sp.SetZ(3);
+msg_sp     = Sprite(wordmark_img); msg_sp.SetZ(4); msg_sp.SetOpacity(0);
+pass_sp    = Sprite(wordmark_img); pass_sp.SetZ(5); pass_sp.SetOpacity(0);
+
+# ---------------- layout ----------------
+fun apply_layout(w, h)
+{
+  cx        = w / 2.0;
+  logo_size = h * 0.165;
+  logo_cy   = h * 0.42;
+  logo_y    = logo_cy - logo_size / 2.0;
+
+  word_h = h * 0.082;
+  word_w = word_h * (wordmark_img.GetWidth() / wordmark_img.GetHeight());
+  word_y = logo_cy + logo_size * 0.5 + h * 0.034;
+
+  track_w = h * 0.30;
+  if (track_w > w * 0.26)
+    track_w = w * 0.26;
+  track_h = h * 0.0042;
+  if (track_h < 3)
+    track_h = 3;
+  track_y = h * 0.685;
+
+  bg_sp.SetImage(bg_img.Scale(w, h));
+  bg_sp.SetPosition(0, 0, 0);
+
+  hs = logo_size * 2.8;
+  halo_sp.SetImage(halo_img.Scale(hs, hs));
+  halo_sp.SetPosition(cx - hs / 2.0, logo_cy - hs / 2.0, 1);
+
+  logo_sp.SetImage(logo_img.Scale(logo_size, logo_size));
+  logo_sp.SetPosition(cx - logo_size / 2.0, logo_y, 2);
+
+  ss = logo_size * 0.62;
+  sparkle_sp.SetImage(sparkle_img.Scale(ss, ss));
+  sparkle_sp.SetPosition(cx + logo_size * 0.30 - ss / 2.0,
+                         logo_cy - logo_size * 0.30 - ss / 2.0, 3);
+
+  wordmark_sp.SetImage(wordmark_img.Scale(word_w, word_h));
+  wordmark_sp.SetPosition(cx - word_w / 2.0, word_y, 2);
+
+  track_sp.SetImage(track_img.Scale(track_w, track_h));
+  track_sp.SetPosition(cx - track_w / 2.0, track_y, 2);
+
+  if (mode == "shutdown" || mode == "reboot")
+  {
+    track_sp.SetOpacity(0);
+    fill_sp.SetOpacity(0);
+  }
+  else
+  {
+    track_sp.SetOpacity(1);
+    fill_sp.SetOpacity(1);
+  }
+
+  lay[0]  = w;
+  lay[1]  = h;
+  lay[2]  = cx;
+  lay[3]  = logo_size;
+  lay[4]  = logo_y;
+  lay[5]  = word_y;
+  lay[6]  = word_h;
+  lay[7]  = cx - track_w / 2.0;
+  lay[8]  = track_y;
+  lay[9]  = track_w;
+  lay[10] = track_h;
+  lay[11] = logo_cy;
+
+  cur_w = w;
+  cur_h = h;
+  last_pw = -1.0;
+}
+
+# ---------------- progress ----------------
+fun boot_progress_callback(time, progress)
+{
+  boot_progress = progress;
+}
+
+# ---------------- messages ----------------
+fun message_callback(text)
+{
+  if (text == "" || text == 0)
+  {
+    msg_sp.SetOpacity(0);
+    return 1;
+  }
+  img = Image.Text(text, 0.73, 0.70, 0.66, 0.95, "IBM Plex Sans Arabic 13");
+  msg_sp.SetImage(img);
+  msg_sp.SetPosition(Window.GetWidth() / 2.0 - img.GetWidth() / 2.0,
+                     Window.GetHeight() * 0.855, 4);
+  msg_sp.SetOpacity(1);
+  return 1;
+}
+
+fun display_password_callback(prompt, bullets)
+{
+  txt = prompt;
+  i = 0;
+  while (i < bullets)
+  {
+    txt = txt + "  ●";
+    i++;
+  }
+  img = Image.Text(txt, 0.83, 0.70, 0.35, 1.0, "IBM Plex Sans Arabic 13");
+  pass_sp.SetImage(img);
+  pass_sp.SetPosition(Window.GetWidth() / 2.0 - img.GetWidth() / 2.0,
+                      Window.GetHeight() * 0.60, 5);
+  pass_sp.SetOpacity(1);
+  msg_sp.SetOpacity(0);
+  return 1;
+}
+
+fun display_question_callback(prompt, entry)
+{
+  return display_password_callback(prompt + "  " + entry, 0);
+}
+
+fun display_normal_callback()
+{
+  pass_sp.SetOpacity(0);
+  msg_sp.SetOpacity(0);
+  return 1;
+}
+
+# ---------------- refresh ----------------
+fun refresh_callback()
+{
+  frame++;
+  t = frame / 50.0;
+
+  w = Window.GetWidth();
+  h = Window.GetHeight();
+  if (w < 320)
+    w = 1920;
+  if (h < 240)
+    h = 1080;
+  if (w != cur_w || h != cur_h)
+    apply_layout(w, h);
+
+  # breathing halo
+  halo_sp.SetOpacity(0.40 + 0.16 * Math.Sin(t * 0.8));
+
+  # gentle float of the gem + its sparkle
+  dy = Math.Sin(t * 0.55) * (lay[1] * 0.0035);
+  logo_sp.SetY(lay[4] + dy);
+  ss = lay[3] * 0.62;
+  sparkle_sp.SetY(lay[11] - lay[3] * 0.30 - ss / 2.0 + dy);
+
+  # sparkle pulse (sharp sin^4)
+  p = Math.Sin(t * 1.4);
+  if (p < 0)
+    p = 0;
+  p = p * p;
+  p = p * p;
+  sparkle_sp.SetOpacity(p * 0.95);
+
+  # progress line
+  if (mode != "shutdown" && mode != "reboot")
+  {
+    if (boot_progress < 0)
+      boot_progress = 0;
+    if (boot_progress > 1)
+      boot_progress = 1;
+
+    fw = lay[9] * boot_progress;
+    if (fw < 2)
+      fw = 2;
+    if (fw > lay[9])
+      fw = lay[9];
+
+    if (last_pw < 0 || Math.Abs(fw - last_pw) > 1.0)
+    {
+      fill_sp.SetImage(fill_img.Scale(fw, lay[10]));
+      fill_sp.SetPosition(lay[7], lay[8], 3);
+      last_pw = fw;
+    }
+  }
+}
+
+fun start_theme()
+{
+  apply_layout(1920, 1080);
+}
+
+# ---------------- hook everything ----------------
+start_theme();
+
+Plymouth.SetRefreshFunction(refresh_callback);
+Plymouth.SetBootProgressFunction(boot_progress_callback);
+Plymouth.SetMessageFunction(message_callback);
+Plymouth.SetUpdateStatusFunction(message_callback);
+Plymouth.SetDisplayPasswordFunction(display_password_callback);
+Plymouth.SetDisplayQuestionFunction(display_question_callback);
+Plymouth.SetDisplayNormalFunction(display_normal_callback);
